@@ -8,13 +8,13 @@
 
     <TextView
         android:id="@+id/name"
-        android:layout_width="match_parent"
-        android:layout_height="75dp"
-        android:layout_marginVertical="80dp"
-        android:layout_marginStart="100dp"
-        android:layout_marginEnd="100dp"
+        android:layout_width="259dp"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="100dp"
+        android:layout_marginStart="60dp"
+        android:layout_marginEnd="60dp"
         android:gravity="center"
-        android:text="压疮识别"
+        android:text="Pressure ulcer identification"
         android:textColor="#3F51B5"
         android:textSize="34sp" />
 
@@ -26,14 +26,14 @@
 
     <Button
         android:id="@+id/button"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginVertical="50dp"
-        android:layout_marginStart="100dp"
-        android:layout_marginEnd="100dp"
+        android:layout_marginVertical="30dp"
+        android:layout_marginStart="60dp"
+        android:layout_marginEnd="60dp"
         android:gravity="center"
         android:shadowColor="#3F51B5"
-        android:text="拍照识别"
+        android:text="Photo identification"
         android:textColor="#280303"
         android:textSize="24sp" />
 
@@ -45,7 +45,7 @@
         android:layout_marginStart="100dp"
         android:layout_marginEnd="100dp"
         android:gravity="center"
-        android:text="识别结果："
+        android:text="Identification result："
         android:textColor="#3F51B5"
         android:textSize="16sp" />
 
@@ -55,6 +55,6 @@
         android:layout_height="wrap_content"
         android:layout_marginVertical="5dp"
         android:gravity="center"
-        android:text="拍照后显示"
+        android:text="Displayed after taking the photo"
         android:textSize="16sp" />
 </LinearLayout>

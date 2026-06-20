@@ -15,7 +15,10 @@ import com.example.pressureulcerapp03.api.DoubaoApiService;
 import com.example.pressureulcerapp03.model.response.ArkResponse;
 import com.google.gson.Gson;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.Properties;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -106,7 +109,7 @@ public class MainActivity extends AppCompatActivity {
                 // 权限通过 → 打开相机
                 takePhoto();
             } else {
-                Toast.makeText(this, "相机权限被拒绝，无法拍照", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Camera permission denied, unable to take photos", Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -120,8 +123,17 @@ public class MainActivity extends AppCompatActivity {
                 String base64Image = BitmapUtils.bitmapToBase64(mBitmap);
 // 拼接成 data URL 格式（很多模型要求这种格式）
                 String imageUrl = "data:image/jpeg;base64," + base64Image;
-                String question = "这是一张压疮部位的照片，请判断该压力性损伤的分期，并直接给出结果";
-                String apiKey = "141bb077-5e7d-460b-b5e8-544cbeecac5d";
+                String question = "这是一张压疮部位的照片，请判断该压力性损伤的分期，并直接给出结果,结果直接用英文显示";
+                Properties properties = new Properties();
+                try {
+                    FileInputStream fis = new FileInputStream(new File(getFilesDir().getParent(), "local.properties"));
+                    properties.load(fis);
+                    fis.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    // 如果读不到，可以从系统环境变量或 BuildConfig 读取
+                }
+                String apiKey = properties.getProperty("API_KEY");
 
                 DoubaoApiService service = DoubaoApiService.builder()
                         .apiKey(apiKey)
@@ -144,29 +156,29 @@ public class MainActivity extends AppCompatActivity {
                                         if ("message".equals(output.getType()) && output.getContent() != null && !output.getContent().isEmpty()) {
                                             // 拿到最终识别结果文本
                                             String result = output.getContent().get(0).getText();
-                                            tvResult.setText("识别结果：" + result);
+                                            tvResult.setText("Identification result：" + result);
                                             return;
                                         }
                                     }
-                                    tvResult.setText("未找到识别结果，请重试");
+                                    tvResult.setText("No identification result found, please try again");
                                 } else {
-                                    tvResult.setText("未识别到压疮特征，请重新拍摄清晰的压疮部位照片");
+                                    tvResult.setText("No pressure ulcer features detected, please try again");
                                 }
                             } catch (Exception e) {
-                                tvResult.setText("解析结果失败：" + e.getMessage());
+                                tvResult.setText("Analysis result failed：" + e.getMessage());
                             }
                         });
                     } catch (IOException e) {
                         e.printStackTrace();
                         runOnUiThread(() -> {
                             // TextView tvResult = findViewById(R.id.result);
-                            tvResult.setText("请求失败: " + e.getMessage());
+                            tvResult.setText("Request failed: " + e.getMessage());
                         });
                     }
                 }).start();
                 // 显示在界面上
                 ivImage.setImageBitmap(mBitmap);
-                Toast.makeText(this, "拍照完成，可进行识别", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "The photo has been taken.Identification can be performed.", Toast.LENGTH_SHORT).show();
             }
         }
     }
